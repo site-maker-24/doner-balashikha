@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ДОНЕР — Пекарня и шаурма | Балашиха</title>
+<style>
+:root { --bg: #141414; --card: #1f1f1f; --accent: #ff6b00; --text: #fff; --muted: #a3a3a3; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.5; }
+header { background: #141414; padding: 18px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #2b2b2b; }
+.logo { font-size: 24px; font-weight: bold; color: #fff; text-decoration: none; }
+.logo span { color: var(--accent); }
+.cart-btn { background: var(--accent); color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+.hero { padding: 70px 5%; text-align: center; background: #1a1a1a; border-bottom: 1px solid #262626; }
+.badge { display: inline-block; background: rgba(255,107,0,0.15); color: var(--accent); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: bold; margin-bottom: 14px; }
+.hero h1 { font-size: 36px; max-width: 700px; margin: 0 auto 14px; }
+.hero p { color: var(--muted); max-width: 580px; margin: 0 auto 24px; }
+.btn-main { background: var(--accent); color: #fff; padding: 14px 28px; border-radius: 10px; text-decoration: none; font-weight: bold; display: inline-block; border: none; cursor: pointer; }
+.section { padding: 50px 5%; max-width: 1100px; margin: 0 auto; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 24px; }
+.card { background: var(--card); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #2a2a2a; }
+.card h3 { font-size: 18px; margin-bottom: 8px; }
+.card p { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+.card-bottom { display: flex; justify-content: space-between; align-items: center; }
+.price { font-size: 20px; font-weight: bold; color: var(--accent); }
+.add-btn { background: #2c2c2c; color: #fff; border: none; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+.add-btn:hover { background: var(--accent); }
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 20px; }
+.info-box { background: var(--card); padding: 20px; border-radius: 14px; border: 1px solid #2a2a2a; }
+.info-box h4 { color: var(--accent); margin-bottom: 6px; }
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 200; justify-content: center; align-items: center; padding: 20px; }
+.modal-content { background: var(--card); padding: 24px; border-radius: 16px; width: 100%; max-width: 420px; border: 1px solid #333; }
+.cart-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #333; font-size: 14px; }
+.input-field { width: 100%; padding: 11px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #333; background: #141414; color: #fff; }
+.toast { position: fixed; bottom: 20px; right: 20px; background: var(--accent); color: #fff; padding: 12px 18px; border-radius: 8px; font-weight: bold; display: none; z-index: 300; }
+footer { text-align: center; padding: 25px; border-top: 1px solid #262626; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+<a href="#" class="logo">ДОНЕР<span>.</span></a>
+<div style="font-size:13px; color:#a3a3a3;">Балашиха, ул. Дмитриева, 6 • 09:00–23:00</div>
+<button class="cart-btn" onclick="openCart()">Корзина (<span id="cart-count">0</span>)</button>
+</header>
+<div class="hero">
+<div class="badge">★ Рейтинг 4.7 на Яндекс.Картах • Алексеевская роща</div>
+<h1>Сочная шаурма на углях и горячая выпечка из тандыра</h1>
+<p>Готовим из свежего мяса и хрустящих овощей. Закажите заранее на сайте и заберите без очереди через 10 минут!</p>
+<a href="#menu" class="btn-main">Выбрать в меню</a>
+</div>
+<div class="section" id="menu">
+<h2>Наше меню</h2>
+<div class="menu-grid">
+<div class="card"><div><h3>Шаурма классическая</h3><p>Куриное филе на гриле, свежие огурцы, томаты, капуста и фирменный чесночный соус в хрустящем лаваше.</p></div><div class="card-bottom"><span class="price">300 ₽</span><button class="add-btn" onclick="addToCart('Шаурма классическая', 300)">+ В корзину</button></div></div>
+<div class="card"><div><h3>Шаурма в сырном лаваше</h3><p>Классическая начинка с мясом и овощами, завёрнутая в ароматный сырный лаваш.</p></div><div class="card-bottom"><span class="price">300 ₽</span><button class="add-btn" onclick="addToCart('Шаурма в сырном лаваше', 300)">+ В корзину</button></div></div>
+<div class="card"><div><h3>Донер с курицей</h3><p>Пышная лепёшка из тандыра, двойная порция куриного мяса, фирменный соус и свежие овощи.</p></div><div class="card-bottom"><span class="price">300 ₽</span><button class="add-btn" onclick="addToCart('Донер с курицей', 300)">+ В корзину</button></div></div>
+<div class="card"><div><h3>Узбекская лепёшка</h3><p>Горячая, ароматная лепёшка с кунжутом, выпеченная в настоящем тандыре.</p></div><div class="card-bottom"><span class="price">50 ₽</span><button class="add-btn" onclick="addToCart('Узбекская лепёшка', 50)">+ В корзину</button></div></div>
+<div class="card"><div><h3>Батон домашний</h3><p>Свежая домашняя выпечка с румяной корочкой к вашему столу.</p></div><div class="card-bottom"><span class="price">50 ₽</span><button class="add-btn" onclick="addToCart('Батон домашний', 50)">+ В корзину</button></div></div>
+<div class="card"><div><h3>Кофе / Чай горячий</h3><p>Бодрящий кофе или ароматный чай с собой на выбор.</p></div><div class="card-bottom"><span class="price">50 ₽</span><button class="add-btn" onclick="addToCart('Кофе / Чай', 50)">+ В корзину</button></div></div>
+</div>
+</div>
+<div class="section">
+<h2>Где мы находимся</h2>
+<div class="info-grid">
+<div class="info-box"><h4>📍 Адрес</h4><p style="color:#a3a3a3;font-size:14px;">г. Балашиха, Алексеевская роща, ул. Дмитриева, 6 (1 этаж)</p></div>
+<div class="info-box"><h4>🕒 Режим работы</h4><p style="color:#a3a3a3;font-size:14px;">Ежедневно с 09:00 до 23:00</p></div>
+<div class="info-box"><h4>💳 Оплата</h4><p style="color:#a3a3a3;font-size:14px;">Карты, СБП и наличные при получении</p></div>
+</div>
+</div>
+<footer>© 2026 Пекарня «Донер» • г. Балашиха, ул. Дмитриева, 6</footer>
+<div class="modal" id="cart-modal">
+<div class="modal-content">
+<div style="display:flex;justify-content:space-between;margin-bottom:14px;"><h3>Ваш предзаказ</h3><button onclick="closeCart()" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer;">×</button></div>
+<div id="cart-items" style="max-height:180px;overflow-y:auto;margin-bottom:14px;">Корзина пуста</div>
+<div style="font-weight:bold;font-size:18px;margin-bottom:14px;">Итого: <span id="cart-total">0</span> ₽</div>
+<input type="text" class="input-field" id="c-name" placeholder="Ваше имя">
+<input type="tel" class="input-field" id="c-phone" placeholder="Ваш телефон (+7...)">
+<label style="font-size:11px;color:#a3a3a3;display:block;margin-bottom:14px;"><input type="checkbox" id="c-agree" checked> Согласен на обработку персональных данных (152-ФЗ)</label>
+<button class="btn-main" style="width:100%;" onclick="sendOrder()">Оформить предзаказ</button>
+</div>
+</div>
+<div class="toast" id="toast">Добавлено в корзину!</div>
+<script>
+let cart = [];
+function addToCart(name, price) {
+  cart.push({name: name, price: price});
+  document.getElementById('cart-count').innerText = cart.length;
+  let t = document.getElementById('toast');
+  t.innerText = '✓ Добавлено: ' + name;
+  t.style.display = 'block';
+  setTimeout(function(){ t.style.display = 'none'; }, 1800);
+}
+function removeItem(i) {
+  cart.splice(i, 1);
+  document.getElementById('cart-count').innerText = cart.length;
+  openCart();
+}ыы
+function openCart() {
+  let box = document.getElementById('cart-items');
+  let tot = document.getElementById('cart-total');
+  if(cart.length === 0) { box.innerHTML = 'Корзина пока пуста'; tot.innerText = '0'; }
+  else {
+    let html = '', sum = 0;
+    for(let i=0; i<cart.length; i++) {
+      html += '<div class="cart-item"><span>'+cart[i].name+'</span><span>'+cart[i].price+' ₽ <button onclick="removeItem('+i+')" style="color:red;background:none;border:none;cursor:pointer;margin-left:8px;">✕</button></span></div>';
+      sum += cart[i].price;
+    }
+    box.innerHTML = html; tot.innerText = sum;
+  }
+  document.getElementById('cart-modal').style.display = 'flex';
+}
+function closeCart() { document.getElementById('cart-modal').style.display = 'none'; }
+function sendOrder() {
+  let n = document.getElementById('c-name').value;
+  let p = document.getElementById('c-phone').value;
+  if(cart.length === 0 || !n || !p) { alert('Добавьте блюда и заполните имя с телефоном!'); return; }
+  alert('Спасибо, ' + n + '! Предзаказ принят. Мы свяжемся по номеру ' + p);
+  cart = []; document.getElementById('cart-count').innerText = '0'; closeCart();
+}
+</script>
+</body>
+</html>
